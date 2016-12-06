@@ -51,4 +51,20 @@ include /完整的路径/项目名.ppk/deploy/nginx-node@dev.conf;
 ~~~
 同样，视环境的不同要把`dev`修改为`test`或`prod`。
 
+##让配置生效
+可以在Nginx安装目录下使用
+~~~shell
+sbin/nginx -t
+~~~
+来检查配置是否有语法错误。
 
+然后用：
+~~~shell
+sbin/nginx -s reload
+~~~
+来重新加载配置。
+
+执行后，就可以使用域名或者IP地址来访问你的应用了。
+
+##SSL
+如果想支持`https`访问，可以参考*deploy/nginx-ssl-example.conf*的配置，修改其中的证书和密钥路径，然后把它引入到Nginx配置文件中即可。
