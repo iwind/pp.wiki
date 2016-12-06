@@ -1,5 +1,5 @@
-* 目录结构
-* 常用函数
+* [目录结构](Structure)
+* [常用函数](Functions)
 * [MVC](MVC)
   * [控制器](MVC-Controller)
     * [路由](MVC-Router)
