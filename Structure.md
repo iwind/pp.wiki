@@ -1,5 +1,7 @@
-每个`pp`项目命名为`xxx.ppk`。
+#项目目录
+每个`pp`项目目录命名为`xxx.ppk`。
 
+#目录结构
 一个典型的目录结构如下：
 
 | 目录        | 说明         |
@@ -13,11 +15,11 @@
 |   &nbsp;&nbsp;&nbsp;&nbsp;/web | Web应用存放目录  |
 |       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;classes/  | 类存放目录  |
 |       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;commands/  | [命令](Command)存放目录  |
-|       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;configs/  |   |
-|       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;langs/  |   |
-|       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;libs/  |   |
-|       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mvc/  |   |
-|           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;configs/  |  配置存放目录 |
+|       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;configs/  | 配置存放目录  |
+|       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;langs/  | 语言配置存放目录  |
+|       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;libs/  | 类库存放目录  |
+|       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mvc/  |  主[MVC](MVC)模块 |
+|           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;configs/  |  跟当前模块相关的配置存放目录 |
 |           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;controllers/  |  [控制器](MVC-Controller)存放目录 |
 |           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;forms/  | 表单类存放目录  |
 |           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;models/  | [模型](MVC-Model)类存放目录  |
