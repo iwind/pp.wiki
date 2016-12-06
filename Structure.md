@@ -8,6 +8,7 @@
 | ------------- |:-------------:|
 | project.ppk/ | 项目总目录  |
 |   &nbsp;&nbsp;&nbsp;&nbsp;/bin | 命令行工具存放目录  |
+|   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pp | `pp`命令行工具  |
 |   &nbsp;&nbsp;&nbsp;&nbsp;/data | 数据存放目录  |
 |   &nbsp;&nbsp;&nbsp;&nbsp;/docs | 文档存放目录  |
 |   &nbsp;&nbsp;&nbsp;&nbsp;/logs | 日志存放目录  |
