@@ -10,7 +10,7 @@
        blog.ppk/
 ~~~
 那么这里的*/opt/www/*就是应用的主目录，需要在Nginx中配置它，以便在项目配置文件中可以直接应用。在*nginx.conf*中的`http`中配置中，`server`配置之前加入：
-~~~
+~~~nginx
 map $host $PP_APPS {
 	default /opt/www;
 }
@@ -22,7 +22,7 @@ server {
 ~~~
 
 
-## 项目配置文件
+## 项目配置文件介绍
 在*deploy/*目录下已经生成了一些配置文件：
 ~~~
 nginx-node@dev.conf
@@ -32,5 +32,23 @@ nginx-primary@dev.conf
 nginx-primary@prod.conf
 nginx-primary@test.conf
 ~~~
+
+其中的`@dev`表示开发环境下的配置，`@test`表示测试环境下的配置，`@prod`表示生产环境下的配置。`-node`表示子节点的配置，通常用于负载均衡的后端服务器，默认端口为8080，`-primary`表示主节点的配置，通常用于负载均衡服务器，默认端口为80。
+
+通常只需要打开对应环境的配置文件，修改其中的`listen`和`server_name`即可。
+
+##引入配置文件
+要引入对应的项目配置文件，首先需要决定你的前端是否已经有负载均衡服务器，如果已经负载均衡服务器，则可以直接引用子节点的配置：
+~~~nginx
+include /完整的路径/项目名.ppk/deploy/nginx-node@dev.conf;
+~~~
+其中，视环境的不同把`dev`修改为`test`或`prod`。
+
+如果还没有负载均衡服务器，则两个文件都需要引用：
+~~~nginx
+include /完整的路径/项目名.ppk/deploy/nginx-primary@dev.conf;
+include /完整的路径/项目名.ppk/deploy/nginx-node@dev.conf;
+~~~
+同样，视环境的不同要把`dev`修改为`test`或`prod`。
 
 
