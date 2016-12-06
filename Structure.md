@@ -7,13 +7,13 @@
 | 目录        | 说明         |
 | ------------- |:-------------:|
 | project.ppk/ | 项目总目录  |
-|   &nbsp;&nbsp;&nbsp;&nbsp;/bin | 命令行工具存放目录  |
+|   &nbsp;&nbsp;&nbsp;&nbsp;bin/ | 命令行工具存放目录  |
 |   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pp | `pp`命令行工具  |
-|   &nbsp;&nbsp;&nbsp;&nbsp;/data | 数据存放目录  |
-|   &nbsp;&nbsp;&nbsp;&nbsp;/docs | 文档存放目录  |
-|   &nbsp;&nbsp;&nbsp;&nbsp;/logs | 日志存放目录  |
-|   &nbsp;&nbsp;&nbsp;&nbsp;/tmp | 临时文件存放目录  |
-|   &nbsp;&nbsp;&nbsp;&nbsp;/web | Web应用存放目录  |
+|   &nbsp;&nbsp;&nbsp;&nbsp;data/ | 数据存放目录  |
+|   &nbsp;&nbsp;&nbsp;&nbsp;docs/ | 文档存放目录  |
+|   &nbsp;&nbsp;&nbsp;&nbsp;logs/ | 日志存放目录  |
+|   &nbsp;&nbsp;&nbsp;&nbsp;tmp/ | 临时文件存放目录  |
+|   &nbsp;&nbsp;&nbsp;&nbsp;web/ | Web应用存放目录  |
 |       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;classes/  | 类存放目录  |
 |       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;commands/  | [命令](Command)存放目录  |
 |       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;configs/  | 配置存放目录  |
