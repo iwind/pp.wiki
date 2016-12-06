@@ -23,7 +23,7 @@ php@prod.ini
 php@test.ini
 ~~~
 可以先按照自己的需求修改里面对应的配置，然后根据环境的不同，拷贝配置到对应环境的PHP默认加载的php.ini中：
-~~~
+~~~ini
 [pp settings]
 pp.env = dev
 pp.library = /opt/www/libs
@@ -40,6 +40,8 @@ post_max_size = 128M
 memory_limit = 128M
 max_execution_time = 30
 max_input_time = 60
+;pcre.jit = 1
+;opcache.enable = 1
 
 [pp php extensions]
 ;extension = redis.so
@@ -50,6 +52,8 @@ max_input_time = 60
 ;extension = sockets.so
 ;extension = pcntl.so
 
+[zend extensions]
+;zend_extension=opcache.so
 ~~~
 
 其中的相关软件的目录需要修改成实际的目录，比如Nginx、PHP、MySQL等，以便可以使用`pp`命令来操作它们，如果还没有安装这些软件，则可以暂时不用修改。
