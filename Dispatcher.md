@@ -1,6 +1,6 @@
 ##原理
 在Nginx的配置中，把所有非静态资源的请求都转发到php-fpm上：
-~~~
+~~~nginx
 location / {
 	root $PP_ROOT/web/public;
 	index index.html index.htm;
