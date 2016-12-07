@@ -20,7 +20,26 @@
 | PP_MODULE | user | 当前模块名，比如user.mvc下的控制器中取到的模块名都为user | N |
 | PP_CONTROLLER | products.buy | 当前控制器完整代号 | N |
 | PP_ACTION | index | 当前控制器中的正在执行的动作名 |  N |
-| nil | nil.P2hD6eESA3gKGmR7k | 一个固定的常量值，用于表示用户没有输入任何值 | N |
+| nil | nil.P2hD6eESA3gKGmR7k... | 一个固定的常量值，用于表示用户没有输入任何值 | N |
 
 
 表中可以自定义的项目，需要在[dispatch.php](Dispachter)中在引入`PP.php`之前加入。
+
+##nil的用法
+一个函数或者方法调用时，如果用户没有任何输入，不代表此选项值为`null`，在`pp`中的`nil`更像是其他语言中的`undefined`，以下是一个`nil`应用的例子：
+~~~php
+/**
+ * 获取或设置参数对应的值
+ *
+ * @param string|array $name 一个或一组参数名
+ * @param mixed $value 如果不为null，则将此值赋给参数
+ * @return mixed
+ */
+function x($name = nil, $value = nil) {
+    $prefix = is_array($name) ? "" : substr($name, 0, 1);
+    if ($value !== nil) {
+        ...
+        return $value;
+    }	
+}
+~~~
