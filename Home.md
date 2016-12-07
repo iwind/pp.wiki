@@ -3,7 +3,7 @@
 * 准备Web服务器
    * [Nginx](Nginx)
    * [PHP](PHP)
-* [常量](Constants)
+* [常用常量](Constants)
 * [常用函数](Functions)
 * [MVC](MVC)
   * [控制器](MVC-Controller)
