@@ -24,7 +24,7 @@
 
 表中用**粗体**标出了最常用的一些常量。
 
-表中可以自定义的项目，需要在[dispatch.php](Dispachter)中在引入`PP.php`之前加入。
+表中可以自定义的项目，需要在[dispatch.php](Dispatcher)中在引入`PP.php`之前加入。
 
 ##nil的用法
 一个函数或者方法调用时，如果用户没有任何输入，不代表此选项值为`null`，在`pp`中的`nil`更像是其他语言中的`undefined`，以下是一个`nil`应用的例子：
