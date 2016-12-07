@@ -5,12 +5,12 @@
 | :-------------: |:-------------:|:-------------:|-------------|
 | DS | / | 目标分隔符 | N |
 | PP_VERSION | 1.0 | 当前框架的版本号 | N |
-| PP_DOMAIN | shopping.com | 当前应用的域名 | Y |
+| PP_DOMAIN | shop.com | 当前应用的域名 | Y |
 | PP_SCHEME | http  | HTTP协议，可能为http或者https | Y |
 | PP_LIBS | E:\libs | pp库所在目录 | Y |
-| PP_ROOT | E:\projects\shopping.ppk | 项目主目录完整路径 | Y |
-| PP_WEB | E:\projects\shopping.ppk\web | 项目主目录下的web目录所在路径 | Y |
-| PP_PUBLIC | E:\projects\shopping.ppk\web\public | 项目静态资源所在目录，默认为`PP_WEB . "/public"` | Y |
+| PP_ROOT | E:\projects\shop.ppk | 项目主目录完整路径 | Y |
+| PP_WEB | E:\projects\shop.ppk\web | 项目主目录下的web目录所在路径 | Y |
+| PP_PUBLIC | E:\projects\shop.ppk\web\public | 项目静态资源所在目录，默认为`PP_WEB . "/public"` | Y |
 | PP_CODE | shopping | 项目代号 | Y |
 | PP_LANG | zh_cn | 默认语言 | Y |
 | PP_ENV | dev | 环境代号，可选值为dev、test、prod | Y |
