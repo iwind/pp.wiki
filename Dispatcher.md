@@ -48,7 +48,7 @@ require $library . "/pp/PP.php";
 
 ##自定义配置
 可以自定义`pp`路径、项目主目录、Web的路径：
-~~~
+~~~php
 <?php
 
 $library = "E:\\libs";
