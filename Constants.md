@@ -20,7 +20,7 @@
 | PP_MODULE | user | 当前模块名，比如user.mvc下的控制器中取到的模块名都为user | N |
 | PP_CONTROLLER | products.buy | 当前控制器完整代号 | N |
 | PP_ACTION | index | 当前控制器中的正在执行的动作名 |  N |
-| nil | nil.P2hD6eESA3gKGmR7k2LbQilA4ohRm9pa | 一个固定的常量值，用于表示用户没有输入任何值 | N |
+| nil | nil.P2hD6eES | 一个固定的常量值，用于表示用户没有输入任何值 | N |
 
 
 表中可以自定义的项目，需要在[dispatch.php](Dispachter)中在引入`PP.php`之前加入。
