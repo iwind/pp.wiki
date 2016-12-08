@@ -105,8 +105,109 @@ bin/pp web.user.get
 
 ###配置Looper
 `pp` Looper基于`crontab`，需要在`crontab`中加入以下内容：
-~~~crontab
-* * * * * /Users/liuxiangchao/Documents/Projects/pp/apps/360hang.ppk/bin/pp looper
+~~~
+* * * * * /opt/apps/shop.ppk/bin/pp looper
 ~~~
 
+其中的`shop.ppk`路径要换成你自己的项目。
+
+###配置命令类
+在Crontab中配置好Looper之后，在命令类中就可以用`loop()`方法类决定是否要循环执行了：
+~~~
+
+class UserCommand extends \pp\app\commands\Command {
+	...
+
+	/**
+	 * 自动运行的回调
+	 *
+	 * @return 是否可以在looper中执行
+	 */
+	public function loop() {
+		return true;
+	}
+
+	...
+}
+~~~
+
+如上面代码所示，只需要在`loop()`返回`true`，该命令每分钟就会被调用一次。
+
+通过在`loop()`方法中判断时间，可以来决定命令运行频率：
+~~~
+	/**
+	 * 自动运行的回调
+	 *
+	 * @return 是否可以在looper中执行
+	 */
+	public function loop() {
+		//每5分钟运行一次
+		if (date("i") % 5 == 0) {
+			return true;
+		}
+		return false;
+	}
+~~~
+
+###测试
+要想测试`Looper`是否有效，可以在命令行下执行：
+~~~
+/opt/apps/shop.ppk/bin/pp looper
+~~~
+看看自己的命令是否被正确运行。
+
 ##内置命令
+`pp`中内置了一些命令，来帮助你更好地管理自己的应用，可以直接运行：
+~~~
+bin/pp
+~~~
+来查看： 
+~~~
+Commands Helps:
+-------------------------------
+pp action -action=controller.action 
+    Run action
+pp check [-host=HOST] 
+    Check node
+pp fpm [conf|test|stop|start|restart] 
+    PHP FPM Managmenet
+pp git [pull|clone url] 
+    Run git
+pp help [COMMAND] 
+    Print helps
+pp list 
+    List all nodes
+pp looper 
+    Looper for task schedular
+pp mcrouter [start|stop|restart] 
+    mcrouter management
+pp memcached [start|stop|restart] 
+    Memcached management
+php mini [PORT] 
+    Start a mini server
+pp minify -from=FILE -to=FILE [-charset=CHARSET] 
+    Javascript & CSS Compressor
+pp mongodb [start|stop|restart|connect] [port] 
+    MongoDB management
+pp mysql [start|stop|restart] 
+    MySQL management
+pp nginx [conf|start|stop|test|reload|accesslog|errorlog] 
+    Nginx Management
+pp php [ARGUMENTS] 
+    Run PHP
+pp rabbitmq [start|stop|restart] 
+    RabbitMQ management
+pp redis [start|stop|restart|connect] 
+    Redis management
+pp restart 
+    Restart node web service
+pp setup 
+    Setup Web App
+pp start 
+    Start node web service
+pp stop 
+    Stop node web service
+pp sync [-host=HOST] 
+    Sync service
+pp test [test case] 
+~~~
