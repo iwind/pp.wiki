@@ -113,7 +113,7 @@ bin/pp web.user.get
 
 ###配置命令类
 在Crontab中配置好Looper之后，在命令类中就可以用`loop()`方法类决定是否要循环执行了：
-~~~
+~~~php
 
 class UserCommand extends \pp\app\commands\Command {
 	...
@@ -134,7 +134,7 @@ class UserCommand extends \pp\app\commands\Command {
 如上面代码所示，只需要在`loop()`返回`true`，该命令每分钟就会被调用一次。
 
 通过在`loop()`方法中判断时间，可以来决定命令运行频率：
-~~~
+~~~php
 	/**
 	 * 自动运行的回调
 	 *
