@@ -131,7 +131,143 @@ class IndexController extends Controller {
 ~~~
 
 ###{view 视图片段名}
-@TBD
+可以使用`{view ...}`来引入一个视图片段，视图片段文件以`@`开头：
+~~~
+views/
+	index/
+		index.php
+		@header.php
+		@footer.php
+~~~
+其中的 *@header.php* 和 *@footer.php* 就是视图片段，然后在 *index.php* 视图中就可以这样引入：
+~~~html
+<html>
+<body>
+{view .header}
+
+这里是内容
+
+
+{view .footer}
+</body>
+</html>
+~~~
+
+可以看到视图片段名前面都有一个点（`.`）表示当前控制器视图下的某个视图片段，如果想引入当前模块视图下的`views/@header.php`，则可以用：
+~~~html
+{view @.header}
+~~~
+这里的规则和[控制器](MVC-Controller)构造URL的规则一致。
+
+可以通过`{view ...}`向视图片段传递参数：
+~~~html
+{view .header?title=我的标题}
+~~~
+
+###{for ...}...{/for}
+可以构造一个`for`循环：
+~~~html
+<ul>
+{for $i = 0; $i < 10; $i ++}
+	<li>{$i}</li>
+{/for}
+</ul>
+~~~
+
+解析后：
+~~~php
+<ul>
+<?php for ($i = 0; $i < 10; $i ++): ?>
+	<li><?php echo $i; ?></li>
+<?php endfor; ?>
+</ul>
+~~~
+
+###{foreach ...}...{/foreach}
+构造一个`foreach`循环：
+~~~html
+<ul>
+{foreach [1, 2, 3, 4] as $v}
+	<li>{$v}</li>
+{/foreach}
+</ul>
+~~~
+
+解析后：
+~~~php
+<ul>
+<?php foreach ([1, 2, 3, 4] as $v): ?>
+	<li><?php echo $v; ?></li>
+<?php endforeach; ?>
+</ul>
+~~~
+
+###{if ...}...{elseif ...}...{/if}
+可以在视图中做一些判断：
+~~~html
+{if isset($state) && $state > 0}
+	<p>正常的状态</p>
+{else}
+	<p>不正常的状态</p>
+{/if}
+~~~
+
+解析后：
+~~~php
+<?php if (isset($state) && $state > 0): ?>
+<p>正常的状态</p>
+<?php else: ?>
+<p>不正常的状态</p>
+<?php endif; ?>
+~~~
+
+###{var 变量名}...{/var}
+可以把内容定义为变量值，然后用`{var.变量名}`来使用这个变量：
+~~~html
+{var myVar}
+	这里是变量值的内容
+{/var}
+
+<p>
+	{var.myVar}
+</p>
+~~~
+
+解析后：
+~~~php
+?php ob_start(); ?>
+	这里是变量值的内容
+<?php
+if (!isset($__vars)) {
+	$__vars = new stdClass();
+}
+if (!isset($__vars->var_myVar)) {
+	$__vars->var_myVar = [];
+}
+$__vars->var_myVar[] = ob_get_clean();
+?>
+
+<p>
+	<?php
+if (!empty($__vars->var_myVar)) {
+	echo implode("\n", $__vars->var_myVar);
+}
+?>
+</p>
+~~~
+
+打印结果：
+~~~html
+<p>
+	这里是变量值的内容
+</p>
+~~
+
+###{widget ...}
+引入一个Widget，并循环调用Widget中的数据。
+
+###{widget.WIDGET名称}
+引入一个Widget，但不调用数据。
 
 ###{source}...{/source}
 保留原始内容不处理，比如：
@@ -199,7 +335,40 @@ class IndexController extends Controller{
 ~~~
 
 ##布局文件
-@TBD
+可以在 *views/* 目录下创建一个布局文件，放置一些视图公用的内容，比如菜单、网页头部和底部等：
+~~~
+views/
+	index/
+	user/
+	layout.php
+~~~
+其中 *layout.php* 就是默认的视图文件，内容大致为：
+~~~html
+<html>
+<head></head>
+<body>
+<div>这里是公用的头部</div>
+
+<!-- 这里显示视图内容 -->
+{$yield}
+
+<div>这里是公用的底部</div>
+</body>
+</html>
+~~~
+
+里面用`$yield`变量定义了视图内容所在的位置。
+
+然后就可以在控制器动作中把`display()`改成`layout()`方法即可：
+~~~php
+class IndexController extends Controller {
+	public function doIndex() {
+		$this->layout();
+	}   
+}
+~~~
+
+然后在动作被访问的时候，显示给用户的就是带布局文件内容的视图。
 
 ##视图解析原理
 `pp`在显示视图的时候，其实是把视图文件内容先转换为`php`语法（利用`pp\tpl\Parser`类），再写入缓存文件中，默认的缓存文件目录为：
