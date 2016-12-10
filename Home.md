@@ -8,7 +8,7 @@
 * [MVC](MVC)
   * [控制器](MVC-Controller)
     * [路由](MVC-Router)
-  * [视图](View)
+  * [视图](MVC-View)
     * [模版](MVC-View-Template)
     * [Widget](MVC-View-Widget)
   * [模型](MVC-Model)
