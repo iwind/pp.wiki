@@ -160,12 +160,89 @@ LOCK TABLES `pp_admin_logs` WRITE;
 INSERT INTO `pp_admin_logs` VALUES (1,3,'product:2245','通过审核',1474625515),(2,3,'product:2099','通过审核',1474625589),(3,3,'product:2101','通过审核',1474625650),(4,3,'product:2097','通过审核',1474625709),(5,3,'product:2269','通过审核',1474628259),(6,3,'product:2270','通过审核',1474628291),(7,3,'product:1626','通过审核',1474857798),(8,3,'product:1626','通过审核',1474859706),(9,3,'product:1626','通过审核',1474860358),(10,3, ...
 ~~~
 
-##`:db.generate` - 生成模型
-可以使用`bin/pp :db.generate 模型名 [-db=数据库ID]`来生成模型，可以带目录：
+##`:db.gen` - 生成模型
+可以使用`bin/pp :db.gen 模型名 [-db=数据库ID]`来生成模型，可以带目录：
 ~~~shell
-bin/pp :db.generate User  #生成pp_users对应的模型
-bin/pp :db.generate products.ShopProduct  #生成pp_shop_products对应的模型
-bin/pp :db.generate shop.Shop -db=db_shops  #生成pp_shops对应的模型
+bin/pp :db.gen User  #生成pp_users对应的模型
+bin/pp :db.gen products.ShopProduct  #生成pp_shop_products对应的模型
+bin/pp :db.gen shop.Shop -db=db_shops  #生成pp_shops对应的模型
+~~~
+
+执行后输出类似于：
+~~~php
+[09:51:11]Model 'User' created at '/mvc/models/User.php'
+
+<?php
+
+namespace mvc\models;
+
+/**
+ * 用户信息
+ */
+class User extends \pp\db\Model {
+	public static $DB = 'db_shop_users';
+	public static $TABLE = '${prefix}users';
+	public static $VERSION = "1.0";
+
+	const STATE_DISABLED = 0;
+	const STATE_ENABLED = 1;
+
+	public $id;
+	public $avatar_file_id;
+	public $name;
+	public $tel;
+	public $mobile;
+	public $gender;
+	public $email;
+	public $password;
+	public $count_views;
+	public $birthday;
+	public $town_id;
+
+	/**
+	 * 根据ID查找名称
+	 *
+	 * @param int $userId 条目ID
+	 * @return self
+	 */
+	public static function findUserName($userId) {
+		return self::query()
+			->pk($userId)
+			->result("name")
+			->findCol("");
+	}
+
+	public static function enableUser($userId) {
+		self::query()
+			->pk($userId)
+			->save([
+				"state" => self::STATE_ENABLED
+			]);
+	}
+
+	public static function disableUser($userId) {
+		self::query()
+			->pk($userId)
+			->save([
+				"state" => self::STATE_DISABLED
+			]);
+	}
+
+	/**
+	 * 查找启用的条目
+	 *
+	 * @param int $userId 条目ID
+	 * @return self
+	 */
+	public static function findEnabledUser($userId) {
+		return self::query()
+			->pk($userId)
+			->state(self::STATE_ENABLED)
+			->find();
+	}
+}
+
+?>
 ~~~
 
 能够使用`:db.generate`命令的前提是你已经遵守了模型和数据表的对应规则，即数据表使用复数形式，比如`pp_shops`对应`Shop`、`pp_boxes`对应`Box`（支持`es`等结尾的单词）、`pp_money`对应`Money`（不可数名词）、`pp_categories`对应`Category`（支持`ies`等结尾的单词）。
