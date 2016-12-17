@@ -287,8 +287,86 @@ info in JSON format: ...
 ===
 ~~~
 
+##`:db.list` - 列出所有模型
+可以用`bin/pp :db.list [关键词]`列出项目中所有的模型：
+~~~shell
+bin/pp :db.list
+bin/pp :db.list users
+~~~
+
+输出：
+~~~
+mvc/
+  models/
+    models/users/UserCertificateType.php
+    users/Coupon.php
+    users/User.php
+    users/UserAchievement.php
+    users/UserAddress.php
+    users/UserAlipayAccount.php
+    users/UserBankAccount.php
+    ...
+~~~
+
+##`:db.latest` - 列出最近生成的模型
+可以用`bin/pp :db.latest [关键词]`列出项目中所有的模型：
+~~~shell
+bin/pp :db.latest
+bin/pp :db.latest users
+~~~
+
+输出：
+~~~
+mvc/
+  models/
+    es/ProductTypeDoc.php [Yesterday 23:01:10]
+    es/ShopDoc.php [Yesterday 19:15:00]
+    products/ProductType.php [Yesterday 16:02:23]
+    products/ProductTypePlace.php [Yesterday 19:34:59]
+    shops/Shop.php [12:52:23]
+~~~
+
+##`:db.rm` - 删除模型
+可以使用`bin/pp :db.rm 模型名`来删除某个模型，且需要二次确认：
+~~~shell
+bin/pp :db.rm Shop
+~~~
+
+输出：
+~~~
+[12:43:23]find model '/Users/libai/apps/shop.ppk/web/mvc/models/shops/Shop.php'
+[12:43:23]Are you sure to delete the model? [Y|N]:
+Y
+[12:45:27]model file 'Shop.php' has been deleted
+~~~
+
+##`:db.vi` - 编辑模型
+可以使用`bin/pp :db.vi 模型名`来编辑某个模型文件：
+~~~shell
+bin/pp :db.vi Shop
+~~~
+
+输出：
+~~~
+[12:35:55]find model '/Users/libai/apps/shop.ppk/web/mvc/models/shops/Shop.php'
+[12:36:00]quit.
+~~~
+
+##`:db.mv` - 移动模型
+可以使用`bin/pp :db.mv 模型名 新的模型名`来移动某个模型文件：
+~~~shell
+bin/pp :db.mv Shop shops.Shop
+~~~
+
+输出：
+~~~
+[12:57:14]find model '/Users/libai/apps/shop.ppk/web/mvc/models/Shop.php'
+[12:57:14]moving to '/Users/libai/apps/shop.ppk/web/mvc/models/shops/Shop.php'
+[12:57:14]done
+~~~
+
 ##`:db.secret` - 生成随机字符串
-可以使用`:db.secret [长度]`来生成随机字符串，默认32位：
+可以使用`bin/pp :db.secret [长度]`来生成随机字符串，默认32位：
 ~~~shell
 bin/pp :db.secret
 bin/pp :db.secret 16
