@@ -1,8 +1,8 @@
-##常用函数
+## 常用函数
 `pp`提供了一组常用函数供日常使用：
-* x($name = nil, $value = nil) - 获取浏览器传递过来的参数值，并自动执行`htmlspecialchars()`函数 
+* x($name = nil, $value = nil) - 获取浏览器传递过来的参数值，并自动执行`htmlspecialchars()`函数
 * xi($name, $min = null, $max = null) - 获取浏览器传递过来的参数值，并转换为整数
-* xn($name = nil) - 获取浏览器传递过来的参数值，**不执行**`htmlspecialchars()`函数 
+* xn($name = nil) - 获取浏览器传递过来的参数值，**不执行**`htmlspecialchars()`函数
 * f($filename) - 取得文件对象
 * o($config) - 查找配置
 * p(... $args) - 打印数据的内容
@@ -19,6 +19,6 @@
 * pp_lang($code) - 获取语言消息
 * pp_mkdir($dir, $mode = 0777, $recursive = true) - 创建目录
 * pp_name_to_java($name) - 将名称转换为Java的编程风格
-* pp_normalize($value, $deep = true)
-* pp_router($route, $config = null) - 
+* pp_normalize($value, $deep = true) - 将对象转换为数组
+* pp_router($route, $config = null) - 设置路由
 * pp_session_start($idName = "sid") - 启动SESSION

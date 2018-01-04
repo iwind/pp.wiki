@@ -1,7 +1,7 @@
-##版本限制
+## 版本限制
 目前`pp`框架仅支持PHP7.0以上版本。
 
-##安装
+## 安装
 如果你还没有安装PHP，则可以参照以下命令参数安装（Unix/Linux）：
 ~~~shell
 ./configure \
@@ -9,11 +9,13 @@
     --enable-fpm \
     --enable-mysqlnd --with-pdo-mysql \
     --enable-zip --with-zlib \
+    --enable-opcache \
     --enable-mbstring \
+    --enable-pcntl \
     --with-curl
 ~~~
 
-##ini配置
+## ini配置
 在*deploy/*目录下，已经预先生成好了三个环境的php.ini配置文件：
 ~~~
 php@dev.ini

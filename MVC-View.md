@@ -1,7 +1,7 @@
-##视图
+## 视图
 `pp`的视图采用简单的PHP文件。
 
-##创建视图文件
+## 创建视图文件
 要想访问视图文件，需要先创建对应的控制器，比如下面的目录结构：
 ~~~
 mvc/
@@ -27,7 +27,7 @@ views/控制器名/动作.php
 
 如果控制器名是多级的，比如`user.profile`，那么目录也是对应多级的。
 
-##显示视图内容
+## 显示视图内容
 创建好视图文件后，需要在用户浏览时显示这些视图文件的内容，只需要在控制器中的动作中调用`display()`方法即可：
 ~~~php
 class IndexController extends Controller {
@@ -58,7 +58,7 @@ class IndexController extends Controller {
 ~~~
 这样就可以根据用户请求的不同，显示不同的视图内容。
 
-##指定视图中可用变量
+## 指定视图中可用变量
 可以在控制器动作中指定视图中可用的变量：
 ~~~php
 class IndexController extends Controller {
@@ -79,10 +79,10 @@ class IndexController extends Controller {
 </ul>
 ~~~
 
-##视图内模版语法
+## 视图内模版语法
 详细的`pp`支持的模版语法请看[模版](MVC-View-Template)一节。
 
-##布局文件
+## 布局文件
 可以在 *views/* 目录下创建一个布局文件，放置一些视图公用的内容，比如菜单、网页头部和底部等：
 ~~~
 views/
@@ -118,7 +118,7 @@ class IndexController extends Controller {
 
 然后在动作被访问的时候，显示给用户的就是带布局文件内容的视图。
 
-##视图解析原理
+## 视图解析原理
 `pp`在显示视图的时候，其实是把视图文件内容先转换为`php`语法（利用`pp\tpl\Parser`类），再写入缓存文件中，默认的缓存文件目录为：
 ~~~
 项目.ppk/

@@ -1,7 +1,7 @@
-##模型相关命令
+## 模型相关命令
 `pp`提供了一组命令，可以用来辅助数据库模型的操作。
 
-##`:db.check` - 检查模型是否和数据库同步
+## `:db.check` - 检查模型是否和数据库同步
 可以使用`:db.check`来检查模型是否和数据库同步（主要是字段）：
 ~~~shell 
 bin/pp :db.check
@@ -25,7 +25,7 @@ bin/pp :db.check
 [09:03:52]finished, found 164 issues.    
 ~~~
 
-##`:db.compare` - 对比不同环境的数据库
+## `:db.compare` - 对比不同环境的数据库
 可以使用`:db.compare 数据库ID1 数据库ID2`来对比不同环境的数据库是否一致：
 ~~~shell
 bin/pp :db.compare dev prod_remote
@@ -62,7 +62,7 @@ bin/pp :db.compare dev prod_remote
 
 其中`*`表示`数据库ID2`修改的数据表、字段或索引，`-`表示`数据库ID2`要删除的数据表、字段或索引，`+`表示`数据库ID2`要增加的数据库、字段或索引。
 
-###对比项目配置
+### 对比项目配置
 可以在`db.php`中使用`compare`来设置除了表、字段之外还要对比的项目：
 ~~~
 <?php
@@ -84,7 +84,7 @@ return [
 * `functions` - 对比函数
 * `procedures` - 对比存储过程
 
-##`:db.schema` - 导出数据库定义
+## `:db.schema` - 导出数据库定义
 可以使用`bin/pp :db.schema [数据库ID]`来导出数据库定义：
 ~~~shell
 bin/pp :db.schema #导出默认数据库
@@ -120,7 +120,7 @@ CREATE TABLE `pp_acl_menus` (
 )
 ~~~
 
-##`:db.dump` - 导出数据库
+## `:db.dump` - 导出数据库
 可以使用`:db.dump [数据库ID]`来导出数据库，包括数据表定义和数据：
 ~~~
 bin/pp :db.dump #导出默认数据库
@@ -160,7 +160,7 @@ LOCK TABLES `pp_admin_logs` WRITE;
 INSERT INTO `pp_admin_logs` VALUES (1,3,'product:2245','通过审核',1474625515),(2,3,'product:2099','通过审核',1474625589),(3,3,'product:2101','通过审核',1474625650),(4,3,'product:2097','通过审核',1474625709),(5,3,'product:2269','通过审核',1474628259),(6,3,'product:2270','通过审核',1474628291),(7,3,'product:1626','通过审核',1474857798),(8,3,'product:1626','通过审核',1474859706),(9,3,'product:1626','通过审核',1474860358),(10,3, ...
 ~~~
 
-##`:db.gen` - 生成模型
+## `:db.gen` - 生成模型
 可以使用`bin/pp :db.gen 模型名 [-db=数据库ID]`来生成模型，可以带目录：
 ~~~shell
 bin/pp :db.gen User  #生成pp_users对应的模型
@@ -249,7 +249,7 @@ class User extends \pp\db\Model {
 
 当然，其中的`pp_`是数据表前缀，可以在`db.php`中设置。
 
-##`:db.info` - 显示当前环境使用的数据库配置
+## `:db.info` - 显示当前环境使用的数据库配置
 可以使用`bin/pp :db.info`来显示当前环境使用的数据库配置：
 ~~~shell
 bin/pp :db.info
@@ -287,7 +287,7 @@ info in JSON format: ...
 ===
 ~~~
 
-##`:db.list` - 列出所有模型
+## `:db.list` - 列出所有模型
 可以用`bin/pp :db.list [关键词]`列出项目中所有的模型：
 ~~~shell
 bin/pp :db.list
@@ -326,7 +326,7 @@ mvc/
     shops/Shop.php [12:52:23]
 ~~~
 
-##`:db.rm` - 删除模型
+## `:db.rm` - 删除模型
 可以使用`bin/pp :db.rm 模型名`来删除某个模型，且需要二次确认：
 ~~~shell
 bin/pp :db.rm Shop
@@ -340,7 +340,7 @@ Y
 [12:45:27]model file 'Shop.php' has been deleted
 ~~~
 
-##`:db.vi` - 编辑模型
+## `:db.vi` - 编辑模型
 可以使用`bin/pp :db.vi 模型名`来编辑某个模型文件：
 ~~~shell
 bin/pp :db.vi Shop
@@ -352,7 +352,7 @@ bin/pp :db.vi Shop
 [12:36:00]quit.
 ~~~
 
-##`:db.mv` - 移动模型
+## `:db.mv` - 移动模型
 可以使用`bin/pp :db.mv 模型名 新的模型名`来移动某个模型文件：
 ~~~shell
 bin/pp :db.mv Shop shops.Shop
@@ -365,7 +365,7 @@ bin/pp :db.mv Shop shops.Shop
 [12:57:14]done
 ~~~
 
-##`:db.secret` - 生成随机字符串
+## `:db.secret` - 生成随机字符串
 可以使用`bin/pp :db.secret [长度]`来生成随机字符串，默认32位：
 ~~~shell
 bin/pp :db.secret

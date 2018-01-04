@@ -1,22 +1,22 @@
-##模版
+## 模版
 `pp`在视图中提供了一些模版语法，方便开发人员快速地调用数据。
 
-##输出变量
+## 输出变量
 使用`{$变量名}`的方式显示变量值：
 ~~~html
 我的名字是{$name}
 ~~~
 
-##$x.变量名
+## $x.变量名
 相当于[`x("变量名")`](Functions)
 
-##$xi.变量名
+## $xi.变量名
 相当于[`xi("变量名")`](Functions)
 
-##$xn.变量名
+## $xn.变量名
 相当于[`xn("变量名")`](Functions)
 
-##{echo ...}
+## {echo ...}
 可以使用`{echo ...}`输出一段内容：
 ~~~html
 {echo "Hello,World@" . date("Y-m-d") }
@@ -27,7 +27,7 @@
 <?php echo "Hello,World@" . date("Y-m-d") ; ?>
 ~~~
 
-##{php ...}
+## {php ...}
 执行PHP代码：
 ~~~html
 {php $name = "Liu Xiang" }
@@ -38,7 +38,7 @@
 <?php $name = "Liu Xiang" ; ?>
 ~~~
 
-##{url 动作名 参数数组 }
+## {url 动作名 参数数组 }
 可以构造一个URL：
 ~~~html
 <a href="{url user.index}">链接1</a>
@@ -51,7 +51,7 @@
 <a href="<?php echo u("user.index", [ 'id' => 10 ]); ?>">链接2</a>
 ~~~
 
-##{view 视图片段名}
+## {view 视图片段名}
 可以使用`{view ...}`来引入一个视图片段，视图片段文件以`@`开头：
 ~~~
 views/
@@ -85,7 +85,7 @@ views/
 {view .header?title=我的标题}
 ~~~
 
-##{for ...}...{/for}
+## {for ...}...{/for}
 可以构造一个`for`循环：
 ~~~html
 <ul>
@@ -104,7 +104,7 @@ views/
 </ul>
 ~~~
 
-##{foreach ...}...{/foreach}
+## {foreach ...}...{/foreach}
 构造一个`foreach`循环：
 ~~~html
 <ul>
@@ -123,7 +123,7 @@ views/
 </ul>
 ~~~
 
-##{if ...}...{elseif ...}...{/if}
+## {if ...}...{elseif ...}...{/if}
 可以在视图中做一些判断：
 ~~~html
 {if isset($state) && $state > 0}
@@ -142,7 +142,7 @@ views/
 <?php endif; ?>
 ~~~
 
-##{var 变量名}...{/var}
+## {var 变量名}...{/var}
 可以把内容定义为变量值，然后用`{var.变量名}`来使用这个变量：
 ~~~html
 {var myVar}
@@ -156,7 +156,7 @@ views/
 
 解析后：
 ~~~php
-?php ob_start(); ?>
+<?php ob_start(); ?>
 	这里是变量值的内容
 <?php
 if (!isset($__vars)) {
@@ -184,10 +184,10 @@ if (!empty($__vars->var_myVar)) {
 </p>
 ~~
 
-###{widget ...}
+### {widget ...}
 引入一个Widget，并循环调用Widget中的数据。
 
-###{widget.WIDGET名称}
+### {widget.WIDGET名称}
 引入一个Widget，但不调用数据。
 
 ###{source}...{/source}
@@ -244,7 +244,7 @@ class IndexController extends Controller{
 ~~~
 
 
-##转义
+## 转义
 可以使用`\{`和`\}`对语法中的花括号进行转义，避免解析错误：
 ~~~html
 {echo "标题_\{$title\}" }

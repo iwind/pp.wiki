@@ -1,6 +1,6 @@
 目前`pp`是和Nginx深度结合的，如果利用`pp setup`命令行创建的项目里面已经包含了相关的配置文件。
 
-##配置应用主目录
+## 配置应用主目录
 在实际部署时，需要把所有的项目都放到同一个目录下，比如：
 ~~~
 /opt/
@@ -36,7 +36,7 @@ nginx-primary@test.conf
 
 通常只需要打开对应环境的配置文件，修改其中的`listen`和`server_name`即可。
 
-##引入配置文件
+## 引入配置文件
 要引入对应的项目配置文件，首先需要决定你的前端是否已经有负载均衡服务器，如果已经负载均衡服务器，则可以直接引用子节点的配置：
 ~~~nginx
 include /完整的路径/项目名.ppk/deploy/nginx-node@dev.conf;
@@ -50,7 +50,7 @@ include /完整的路径/项目名.ppk/deploy/nginx-node@dev.conf;
 ~~~
 同样，视环境的不同要把`dev`修改为`test`或`prod`。
 
-##让配置生效
+## 让配置生效
 可以在Nginx安装目录下使用
 ~~~shell
 sbin/nginx -t
@@ -65,5 +65,5 @@ sbin/nginx -s reload
 
 执行后，就可以使用域名或者IP地址来访问你的应用了。
 
-##SSL
+## SSL
 如果想支持`https`访问，可以参考*deploy/nginx-ssl-example.conf*的配置，修改其中的证书和密钥路径，然后把它引入到Nginx配置文件中即可。
