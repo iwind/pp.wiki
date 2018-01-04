@@ -182,7 +182,7 @@ if (!empty($__vars->var_myVar)) {
 <p>
 	这里是变量值的内容
 </p>
-~~
+~~~
 
 ### {widget ...}
 引入一个Widget，并循环调用Widget中的数据。
