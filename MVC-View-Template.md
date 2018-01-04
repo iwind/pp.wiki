@@ -190,7 +190,7 @@ if (!empty($__vars->var_myVar)) {
 ### {widget.WIDGET名称}
 引入一个Widget，但不调用数据。
 
-###{source}...{/source}
+### {source}...{/source}
 保留原始内容不处理，比如：
 ~~~html
 {source}
@@ -203,7 +203,7 @@ if (!empty($__vars->var_myVar)) {
 	这里的变量和其他语法不会起作用，比如{$name}{if}
 ~~~
 
-##{* ... *}
+## {* ... *}
 注释，其中的内容在输出时不显示：
 ~~~html
 {*
@@ -215,7 +215,7 @@ if (!empty($__vars->var_myVar)) {
 
 目前注释里不支持其他模版语法。
 
-##::语法
+## ::语法
 可以使用`::类名`来简洁地引用某个类，只要这个类在控制器已经引入了，比如控制器：
 ~~~php
 <?php
