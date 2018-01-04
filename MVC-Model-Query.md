@@ -34,18 +34,59 @@ $user = User::query()
 ~~~
 
 ### `resultPk()` - 设置返回主键字段值
+示例：
+~~~php
+$userId = User::query()
+	->attr("mobile", $mobile)
+	->state(User::STATE_ENABLED)
+	->resultPk()
+	->findCol(0);
+~~~
 
 ### `attr($name, $value) ` - 设置查询的字段
+示例：
+~~~php
+$user = User::query()
+	->attr("mobile", $mobile)
+	->find();	
+~~~
 
 ### `attrs(array $attrs)` - 设置一组查询的字段
 
 ### `where($where, ... $appends)` - 设置where条件
+示例：
+~~~php
+$users = User::query()
+	->where("logined_at>0")
+	->findAll();	
+~~~
 
 ### `between($value, $min, $max)` - 设置between条件
+示例：
+~~~php
+$users = User::query()
+	->attr("user_id", $userId)
+	->attr("community_id", $communityId)
+	->between(new Expression("created_at"), strtotime("today"), strtotime("tommorrow"))
+	->findAll();
+~~~
 
 ### `pk(... $pks)` - 设置要查询的主键值
+示例：
+~~~php
+$user = User::query()
+	->pk($userId)
+	->result("age")
+	->findCol(0);
+~~~
 
 ### `like($attr, $expr)` - 设置like查询条件
+示例：
+~~~php
+$users = User::query()
+	->like("name", $keyword)
+	->findAll();
+~~~
 
 ### `group($group, $order = null) ` - 设置Group查询条件
 
